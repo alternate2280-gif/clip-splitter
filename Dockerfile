@@ -10,6 +10,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -U -r requirements.txt
 COPY --chown=user . .
+# Let the app user write its clips folder
+RUN mkdir -p /app/web_clips && chown -R user:user /app
 USER user
 
 ENV PORT=7860
